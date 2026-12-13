@@ -68,7 +68,10 @@ def test_presets_erste_zufalls_seeds_neu_gerechnet():
         assert [x["kat"] for x in neu] == [x["kat"] for x in soll], name
         for n, s in zip(neu, soll):
             for key in n:
-                assert n[key] == pytest.approx(s[key], rel=1e-9, abs=1e-12), (name, key)
+                if isinstance(n[key], str):                   # Text (etwa die Kategorie) wird verglichen, nicht gerundet
+                    assert n[key] == s[key], (name, key)
+                else:
+                    assert n[key] == pytest.approx(s[key], rel=1e-9, abs=1e-12), (name, key)
 
 
 def test_milp_teil_ist_vollstaendig_und_ohne_abweichung():
