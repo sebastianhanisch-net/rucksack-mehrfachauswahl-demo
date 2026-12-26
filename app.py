@@ -332,10 +332,10 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
         f"""
 **Annahmen:** erfundene Instanzen und Maßnahmen, keine Beratung. Wirkung und Aufwand sind ganze Zahlen; jede Maßnahme hat die Nullstufe (0, 0). Das Budget ist {C.PHI_MIN} bis {C.PHI_MAX} % der Summe der größten Aufwände (abgerundet).
 
-**Grenzen:** Die Messreihen sind eingefroren und gelten nur für die gemessenen Zellen (Kurvenform, k, Budget, Zuwachs). Aussagen mit „im Mittel“ zählen Instanzen ohne Änderung mit 0. „Das Optimum ist" heißt hier: von der DP mit eigenem Prüfer bewiesen; der MILP-Löser dient nur als Kontrolle.
+**Grenzen:** Die Messreihen sind eingefroren und gelten nur für die gemessenen Zellen (Kurvenform, k, Budget, Zuwachs). Aussagen mit „im Mittel“ zählen Instanzen ohne Änderung mit 0. „Das Optimum ist“ heißt hier: von der DP mit eigenem Prüfer bewiesen; der MILP-Löser dient nur als Kontrolle.
 Die Zahl der DP-Zellen zählt weder die Schranken-LPs noch die Kosten, einen Startwert zu bekommen (etwa eine Hüllen-DP). Gleichstände im Löser und Knotenzahlen von HiGHS sind plattformabhängig und stehen nur als Band in den Tests.
 
-**Bekannte Probleme und Unsicherheiten:** Die Literaturangaben (Sinha/Zoltners, Dyer, Zemel, Pisinger) sind nicht im Volltext gelesen und vor einer Veröffentlichung am Original zu prüfen (README). Die Oberfläche ist mit Streamlits AppTest geprüft, nicht mit echten Mausklicks im Browser.
+**Bekannte Probleme und Unsicherheiten:** Die Oberfläche ist mit Streamlits AppTest geprüft, nicht mit echten Mausklicks im Browser.
 Ob „gleiche Schrittweite in allen Maßnahmen“ für die Exaktheit von Greedy auch **nötig** ist, ist nicht gemessen.
         """
     )
@@ -362,22 +362,6 @@ with st.expander("📐 Mathematische Formulierung"):
         """
     )
     # erklaerseite:lesehilfe:end
-    st.markdown(
-        """
-**Lesehilfe.** *Gegeben:* k Maßnahmen, Maßnahme i hat die Stufen $j \\in N_i$ mit Aufwand $w_{ij}$ und Wirkung $p_{ij}$ (ganze Zahlen, Stufe 0 ist (0, 0)) und ein Budget $c$.
-*Gesucht:* je Maßnahme genau eine Stufe, Gesamtaufwand höchstens $c$, Gesamtwirkung größtmöglich.
-
-| Symbol | Bedeutung |
-|---|---|
-| $i = 1, \\dots, k$ | Maßnahme (Klasse) |
-| $N_i$ | Stufen der Maßnahme $i$ |
-| $w_{ij},\\ p_{ij}$ | Aufwand und Wirkung der Stufe $j$ |
-| $x_{ij}$ | 1, wenn Stufe $j$ der Maßnahme $i$ gewählt ist |
-| $c$ | Budget |
-| $z^*$ | Optimum (Gesamtwirkung) |
-| $z_{\\text{start}}$ | Startwert des Schrankentests |
-        """
-    )
     st.markdown("**Ganzzahliges Modell (MCKP):**")
     st.latex(r"\max \sum_{i=1}^{k} \sum_{j \in N_i} p_{ij}\, x_{ij}")
     st.latex(r"\sum_{i=1}^{k} \sum_{j \in N_i} w_{ij}\, x_{ij} \le c")

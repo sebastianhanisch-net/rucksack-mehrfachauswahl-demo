@@ -1,4 +1,4 @@
-"""LP-Relaxation der Mehrfachauswahl über die Hülle, Greedy und obere Schranken (Dyer/Zemel-Greedy; Quellen: README, Lesestufe dort).
+"""LP-Relaxation der Mehrfachauswahl über die Hülle, Greedy und obere Schranken (Quellen: README).
 
 Eingabe sind immer die **Hüllen-Klassen** (Ecken der oberen Hülle je Klasse, die erste Ecke ist die Nullstufe (0, 0)). Ein „Schritt“ ist die
 Strecke zwischen zwei aufeinanderfolgenden Ecken einer Klasse: (Steigung, Gewichtszuwachs dw, Gewinnzuwachs dp, Klasse, Nummer).

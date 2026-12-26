@@ -1,6 +1,6 @@
 # Mehrfachauswahl-Rucksack: Dominanz ist verlustfrei, die LP-Hülle nicht – Streamlit-Demo
 
-**Live-Adresse (nach dem Deploy):** `sebastianhanisch-rucksack-mehrfachauswahl-demo` im Streamlit-Workspace `sebastianhanisch-net`. Die App ist noch nicht deployt, dieser Link wird erst nach dem Deploy gesetzt.
+**[→ Demo live ausprobieren](https://sebastianhanisch-rucksack-mehrfachauswahl-demo.streamlit.app/)**
 
 Fall-Demo für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (`demos.html`). Repo: `github.com/sebastianhanisch-net/rucksack-mehrfachauswahl-demo`. Stück 3 der Rucksack-Familie (die anderen Stücke heißen `rucksack-core-demo`, `rucksack-mehrdimensional-demo`, `rucksack-quadratisch-demo`, `teilsumme-gitter-demo`). Alle Instanzen sind erfunden.
 
@@ -10,7 +10,7 @@ Aus jeder von mehreren Maßnahmen (Dämmung, Fenster, Heizung …) wird genau ei
 
 ## Modell
 
-Klassen = Maßnahmen, Stufen = Gegenstände, je Klasse eine Nullstufe (Aufwand 0, Wirkung 0), genau eine Stufe je Klasse, Summe der Aufwände höchstens c, Summe der Wirkungen maximal, Wirkungen ganzzahlig. Das Budget ist c = ⌊φ · Summe der größten Aufwände⌋. Der MCKP ist schwach NP-schwer (pseudopolynomielle Dynamische Programmierung; Quellenlage: Stufe S, siehe Literatur). Formeln stehen im Expander „📐 Mathematische Formulierung“ der App.
+Klassen = Maßnahmen, Stufen = Gegenstände, je Klasse eine Nullstufe (Aufwand 0, Wirkung 0), genau eine Stufe je Klasse, Summe der Aufwände höchstens c, Summe der Wirkungen maximal, Wirkungen ganzzahlig. Das Budget ist c = ⌊φ · Summe der größten Aufwände⌋. Der MCKP ist schwach NP-schwer: Er verallgemeinert den 0/1-Rucksack und ist mit Dynamischer Programmierung pseudopolynomiell lösbar (siehe Literatur, Pawlewicz). Formeln stehen im Expander „📐 Mathematische Formulierung“ der App.
 
 * **Beherrscht (IP-Dominanz):** Stufe i wird von j derselben Maßnahme beherrscht, wenn j nicht mehr Aufwand und nicht weniger Wirkung hat (bei identischen Stufen bleibt die erste).
 * **LP-beherrscht:** Von den unbeherrschten Stufen liegt i auf oder unter einer Strecke zwischen einer leichteren und einer schwereren Stufe; übrig bleiben die Ecken der oberen **Hülle**.
@@ -58,12 +58,12 @@ Der Plan nannte Erwartungen aus den Messungen der Planer (andere Mess-Seeds 3000
 
 ## Ehrliche Grenzen
 
-* Alle Instanzen sind erfunden, ein Erzeuger, ganzzahlige Wirkungen; echte Daten könnten andere Anteile geben. Keine Aussage über die Pisinger-Instanzen mit sehr großen Maßnahmen.
+* Alle Instanzen sind erfunden, ein Erzeuger, ganzzahlige Wirkungen; echte Daten könnten andere Anteile geben. Keine Aussage über Instanzen mit sehr großen Maßnahmen.
 * Der Verlust der Hülle ist im Mittel klein (unter 0,5 %); die Anteile von 9,7 bis 24,7 % beschreiben, wie oft sich das Optimum ändert, nicht wie stark.
 * „Hülle streicht bei streng konkaven Kurven nichts“ folgt aus dem Aufbau (Satz), es ist kein Befund; bei nur schwach konkaven Kurven (gleiche Steigungen) gilt es nicht. Ebenso die Skalierung bei gleicher Schrittweite (Einheitsaufgabe mit Kapazität ⌊c ÷ w⌋).
 * Die Schranke streicht nur so viel, wie der Startwert hergibt; Schranken, die stärker sind als die LP-Hülle, sind nicht untersucht. „Höchstens zwei gebrochene Variablen“ ist ein Satz für Eckpunktlösungen; die Zählung bestätigt hier nur den Code.
 * Die DP-Zellen zählen weder die Schranken-LPs noch die Kosten einer Hüllen-DP als Startwert.
-* Nicht geprüft: Aussehen im Browser (Kopf, Plotly-Auswahl), Rechenzeiten in der Streamlit-Cloud (lokal ist ein Satz aus 30 Instanzen in Sekundenbruchteilen berechnet), Lauf unter Linux/Docker, Literaturangaben am Original.
+* Nicht geprüft: Aussehen im Browser (Kopf, Plotly-Auswahl), Rechenzeiten in der Streamlit-Cloud (lokal ist ein Satz aus 30 Instanzen in Sekundenbruchteilen berechnet), Lauf in Docker. Die Tests laufen in der CI unter Linux.
 
 ## Verifikation
 
@@ -107,8 +107,8 @@ Die Suite hat 268 Tests.
 
 ## Bewusst nicht umgesetzt
 
-* Kein Branch-and-Bound und kein Kern-Algorithmus (Balas/Zemel): die Optima kommen aus der DP, das MILP ist nur Gegenprobe.
-* Keine Schranken stärker als die LP-Hülle, keine Instanzen mit sehr großen Maßnahmen (Pisinger), keine echten Daten.
+* Kein Branch-and-Bound und kein Kern-Algorithmus: die Optima kommen aus der DP, das MILP ist nur Gegenprobe.
+* Keine Schranken stärker als die LP-Hülle, keine Instanzen mit sehr großen Maßnahmen, keine echten Daten.
 * Kein PDF-Export.
 
 ## Lokal ausführen
@@ -134,11 +134,10 @@ Idee, Modell, Code und Erklärtexte sind KI-gestützt entstanden; die Prüfung i
 
 ## Literatur
 
-Alle Angaben sind Lesestufe S (Katalog- oder Suchtreffer, nicht im Volltext gelesen) oder G (aus dem Gedächtnis); **vor Veröffentlichung am Original prüfen**. Quellenlage in `QUELLEN.md` der Planung.
-
-* Sinha, Zoltners: The multiple-choice knapsack problem. Operations Research 27(3), 1979 (Dominanz und LP, Stufe S).
-* Zemel: The linear multiple choice knapsack problem. Operations Research 28(6), 1980; Dyer: Mathematical Programming 29, 1984 (LP in linearer Zeit, Stufe S).
-* Kellerer, Pferschy, Pisinger: Knapsack Problems. Springer 2004 (Gesamtdarstellung; nicht geöffnet).
+* Jakub Pawlewicz: *Multiple-Choice Knapsack with Small Items*, [arXiv:2611.15780](https://arxiv.org/abs/2611.15780) (Vorabdruck, 2026): der MCKP als Verallgemeinerung des NP-schweren 0/1-Rucksacks, das Entfernen beherrschter Stufen, die obere Hülle je Maßnahme mit einem Stapel, Greedy nach fallender Steigung und die DP über das Budget in O(nc) als pseudopolynomielles Verfahren. Stufe: Einleitung, Problemmodell und die Abschnitte zu Hülle und Greedy gelesen.
+* Zi Yuan Eric Shao: *A Certifying MCKP Framework for Γ-Robust Discrete Pricing*, [arXiv:2603.18653](https://arxiv.org/abs/2603.18653) (Vorabdruck, 2026), Abschnitte 2 und 4: Für das LP genügen die Ecken der oberen Hülle, und es gibt eine optimale LP-Lösung, die höchstens in einer Maßnahme zwei Stufen mischt (dort als bekannt bezeichnet, mit Verweis unter anderem auf Dyer 1984). Stufe: die genannten Stellen gelesen.
+* Barak, Berlin, Porat, Reuven Cohen, Eden, Talgam-Cohen: *Pandora’s Knapsack via Simple Policies*, [arXiv:2509.05956](https://arxiv.org/abs/2509.05956), Anhang, Lemma C.1: In einer zulässigen Basislösung des LP mischt höchstens eine Maßnahme zwei Stufen. Stufe: die genannte Stelle gelesen.
+* Ältere Originalarbeiten, **nicht selbst gelesen**, hier nur nach den genannten Arbeiten: Sinha, Zoltners, *The multiple-choice knapsack problem*, Operations Research 27(3), 1979 (nach Shao eine frühe Arbeit zu LP-Relaxation und Reduktion); Dyer, *Mathematical Programming* 29, 1984 (nach arXiv:2509.05956: das LP des MCKP ist in linearer Zeit lösbar).
 
 Gebaut mit Streamlit, Plotly und NumPy.
 
